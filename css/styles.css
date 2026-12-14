@@ -3283,7 +3283,7 @@ h1, h2, h3, .faq__q {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(2, 25, 230, 0.55) 0%, rgba(10, 15, 44, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(10, 15, 44, 0.35) 0%, rgba(10, 15, 44, 0.1) 45%, rgba(10, 15, 44, 0.55) 100%);
 }
 
 .booking-hero__head {
@@ -3294,11 +3294,13 @@ h1, h2, h3, .faq__q {
 
 .booking-hero__head h1 {
   color: var(--white);
+  text-shadow: 0 2px 24px rgba(10, 15, 44, 0.45);
   margin-bottom: 16px;
 }
 
 .booking-hero__head p {
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--white);
+  text-shadow: 0 1px 16px rgba(10, 15, 44, 0.6);
 }
 
 .termin {
