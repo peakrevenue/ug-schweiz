@@ -18,3 +18,14 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Serverfunktionen: /api/anfrage (Formular an den Zapier-Webhook) und /api/termin (Calendly-Buchung).
+# Für den Kalender in Netlify hinterlegen: CALENDLY_TOKEN, optional CALENDLY_EVENT_TYPE (Buchungslink des Termintyps).
+[functions]
+  directory = "netlify/functions"
+
+# Kalenderseite nach der Anfrage: nicht in Suchmaschinen
+[[headers]]
+  for = "/beratungstermin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

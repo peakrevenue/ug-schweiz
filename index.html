@@ -439,45 +439,112 @@
           <h2 class="measure-900">In fünf Schritten zum <span class="hl">eingetragenen Unternehmen</span></h2>
         </div>
 
-        <ol class="timeline">
-          <li class="step" data-reveal>
-            <div class="step__marker"><span class="step__num">1</span><span class="step__line"></span></div>
-            <h3>Beratungstermin</h3>
-            <div class="step__box">
+        <ol class="journey" data-journey>
+          <li class="journey__step" data-reveal>
+            <div class="journey__marker" aria-hidden="true"><span>1</span></div>
+            <div class="journey__text">
+              <p class="journey__num">Schritt 1</p>
+              <h3>Beratungstermin</h3>
               <p class="caption caption--muted">Was Sie danach haben</p>
               <p>Eine Empfehlung für Rechtsform und Sitz</p>
             </div>
+            <div class="journey__mock" aria-hidden="true">
+              <div class="mock">
+                <div class="mock__person">
+                  <span class="reviso-mark reviso-mark--sm">
+                    <img class="reviso-mark__bg" src="assets/logos/reviso-mark-bg.svg" width="40" height="40" alt="">
+                    <img class="reviso-mark__r" src="assets/logos/reviso-mark-r.svg" width="18.5" height="17.2" alt="">
+                  </span>
+                  <span><b>Ihr Gründungsexperte</b><small>Reviso Treuhand AG</small></span>
+                </div>
+                <p class="mock__label">Rechtsform</p>
+                <div class="mock__choice"><span class="is-on">GmbH</span><span>AG</span></div>
+                <p class="mock__label">Sitz</p>
+                <div class="mock__choice"><span class="is-on">Zug</span><span>Zürich</span></div>
+                <p class="mock__result"><span class="mock__tick"></span>Empfehlung steht</p>
+              </div>
+            </div>
           </li>
-          <li class="step" data-reveal>
-            <div class="step__marker"><span class="step__num">2</span><span class="step__line"></span></div>
-            <h3>Individuelles Angebot</h3>
-            <div class="step__box">
+          <li class="journey__step" data-reveal>
+            <div class="journey__marker" aria-hidden="true"><span>2</span></div>
+            <div class="journey__text">
+              <p class="journey__num">Schritt 2</p>
+              <h3>Individuelles Angebot</h3>
               <p class="caption caption--muted">Was Sie danach haben</p>
               <p>Leistungen und Zeitplan schriftlich</p>
             </div>
+            <div class="journey__mock" aria-hidden="true">
+              <div class="mock mock--doc">
+                <div class="mock__doc-head"><b>Ihr Angebot</b><small>Muster GmbH</small></div>
+                <ul class="mock__list">
+                  <li><span class="mock__tick"></span>Gründungsdokumente</li>
+                  <li><span class="mock__tick"></span>Notar und Handelsregister</li>
+                  <li><span class="mock__tick"></span>Geschäftsadresse</li>
+                </ul>
+                <p class="mock__label">Zeitplan</p>
+                <div class="mock__plan"><span style="--w:30%"></span><span style="--w:25%"></span><span style="--w:45%"></span></div>
+              </div>
+            </div>
           </li>
-          <li class="step" data-reveal>
-            <div class="step__marker"><span class="step__num">3</span><span class="step__line"></span></div>
-            <h3>Unterschrift und Kapital</h3>
-            <div class="step__box">
+          <li class="journey__step" data-reveal>
+            <div class="journey__marker" aria-hidden="true"><span>3</span></div>
+            <div class="journey__text">
+              <p class="journey__num">Schritt 3</p>
+              <h3>Unterschrift und Kapital</h3>
               <p class="caption caption--muted">Was Sie danach haben</p>
               <p>Die Dokumente sind beglaubigt unterschrieben, das Kapital ist einbezahlt.</p>
             </div>
+            <div class="journey__mock" aria-hidden="true">
+              <div class="mock">
+                <p class="mock__label">Statuten der Muster GmbH</p>
+                <div class="mock__sign">
+                  <svg viewBox="0 0 180 48" fill="none"><path d="M6 34c10-16 18-24 22-20s-8 22-2 22 14-26 20-24-4 20 2 20 10-12 16-12 4 10 10 10 12-8 20-10 14 2 22-2 18-6 24-4" stroke="#0219e6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+                </div>
+                <p class="mock__pill"><span class="mock__tick"></span>Beglaubigt</p>
+                <div class="mock__money">
+                  <span><small>Kapital einbezahlt</small><b>CHF 20’000</b></span>
+                  <span class="mock__tick mock__tick--lg"></span>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="step" data-reveal>
-            <div class="step__marker"><span class="step__num">4</span><span class="step__line"></span></div>
-            <h3>Notar und Handelsregister</h3>
-            <div class="step__box">
+          <li class="journey__step" data-reveal>
+            <div class="journey__marker" aria-hidden="true"><span>4</span></div>
+            <div class="journey__text">
+              <p class="journey__num">Schritt 4</p>
+              <h3>Notar und Handelsregister</h3>
               <p class="caption caption--muted">Was Sie danach haben</p>
               <p>Ihr Unternehmen ist eingetragen und handlungsfähig.</p>
             </div>
+            <div class="journey__mock" aria-hidden="true">
+              <div class="mock">
+                <p class="mock__label">Handelsregister des Kantons Zug</p>
+                <p class="mock__company">Muster GmbH</p>
+                <dl class="mock__rows">
+                  <div><dt>Rechtsform</dt><dd>GmbH</dd></div>
+                  <div><dt>Sitz</dt><dd>Zug</dd></div>
+                  <div><dt>Status</dt><dd><span class="mock__status">Eingetragen</span></dd></div>
+                </dl>
+              </div>
+            </div>
           </li>
-          <li class="step step--final" data-reveal>
-            <div class="step__marker"><span class="step__num">5</span><span class="step__line"></span></div>
-            <h3>Start</h3>
-            <div class="step__box">
+          <li class="journey__step journey__step--final" data-reveal>
+            <div class="journey__marker" aria-hidden="true"><span>5</span></div>
+            <div class="journey__text">
+              <p class="journey__num">Schritt 5</p>
+              <h3>Start</h3>
               <p class="caption caption--muted">Was Sie danach haben</p>
               <p>Geschäftskonto und Mehrwertsteuer-Nummer, auf Wunsch die laufende Buchhaltung</p>
+            </div>
+            <div class="journey__mock" aria-hidden="true">
+              <div class="mock mock--dark">
+                <p class="mock__label">Muster GmbH</p>
+                <ul class="mock__list">
+                  <li><span class="mock__tick"></span>Geschäftskonto aktiv</li>
+                  <li><span class="mock__tick"></span>Mehrwertsteuer-Nummer erteilt</li>
+                  <li><span class="mock__tick"></span>Buchhaltung bei Reviso</li>
+                </ul>
+              </div>
             </div>
           </li>
         </ol>
@@ -498,18 +565,22 @@
           <div class="audience__track">
             <div class="audience__set">
               <article class="card card--row">
+                <span class="icon-tile icon-tile--soft"><img src="assets/icons/wer-zuzug.svg" width="26" height="26" alt=""></span>
                 <h3>Zuzug in die Schweiz</h3>
                 <p>Sie ziehen in die Schweiz und führen Ihr Geschäft hier weiter. Ihr Unternehmen steht, bevor Sie ankommen.</p>
               </article>
               <article class="card card--row">
+                <span class="icon-tile icon-tile--soft"><img src="assets/icons/wer-ohne-umzug.svg" width="26" height="26" alt=""></span>
                 <h3>Schweizer Unternehmen ohne Umzug</h3>
                 <p>Sie wohnen in Deutschland oder Österreich und brauchen eine Gesellschaft in der Schweiz. Wir stellen die Geschäftsadresse und die Geschäftsführung.</p>
               </article>
               <article class="card card--row">
+                <span class="icon-tile icon-tile--soft"><img src="assets/icons/wer-holding.svg" width="26" height="26" alt=""></span>
                 <h3>Zweite Gesellschaft oder Holding</h3>
                 <p>Sie führen bereits ein Unternehmen und gründen eine Tochtergesellschaft oder eine Holding.</p>
               </article>
               <article class="card card--row">
+                <span class="icon-tile icon-tile--soft"><img src="assets/icons/wer-partner.svg" width="26" height="26" alt=""></span>
                 <h3>Projekt mit Partnern</h3>
                 <p>Sie starten mit Partnern und brauchen das Unternehmen bis zu einem festen Termin.</p>
               </article>
@@ -617,56 +688,6 @@
       </div>
     </section>
 
-    <!-- Aus der Praxis -->
-    <section class="section section--subtle section--xl" id="praxis">
-      <div class="container stack-56">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Aus der Praxis</p>
-          <h2 class="measure-900">So haben andere Unternehmer <span class="hl">mit uns gegründet</span></h2>
-        </div>
-
-        <div class="cases">
-          <article class="case" data-reveal>
-            <div class="case__head">
-              <div class="case__photo" aria-hidden="true"></div>
-              <h3>[Dienstleister aus Österreich]</h3>
-            </div>
-            <div class="case__row">
-              <p class="caption caption--muted">Ausgangslage</p>
-              <p>[Schweizer Auftraggeber verlangten eine Gesellschaft vor Ort.]</p>
-            </div>
-            <div class="case__row">
-              <p class="caption caption--muted">Ziel</p>
-              <p>[Eingetragenes Unternehmen bis zu einem festen Datum, ohne Umzug.]</p>
-            </div>
-            <div class="case__row">
-              <p class="caption caption--brand">Ergebnis</p>
-              <p class="case__result">[Rechtsform und Tage bis zum Eintrag.]</p>
-            </div>
-          </article>
-
-          <article class="case" data-reveal>
-            <div class="case__head">
-              <div class="case__photo" aria-hidden="true"></div>
-              <h3>[Projektgesellschaft mit vier Partnern]</h3>
-            </div>
-            <div class="case__row">
-              <p class="caption caption--muted">Ausgangslage</p>
-              <p>[in einem Satz]</p>
-            </div>
-            <div class="case__row">
-              <p class="caption caption--muted">Ziel</p>
-              <p>[in einem Satz]</p>
-            </div>
-            <div class="case__row">
-              <p class="caption caption--brand">Ergebnis</p>
-              <p class="case__result">[mit einer Zahl]</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section class="section section--xl" id="faq">
       <div class="container split split--faq">
@@ -745,8 +766,7 @@
           </div>
         </div>
 
-        <form class="lead-form" name="beratungstermin" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-reveal data-lead-form>
-          <input type="hidden" name="form-name" value="beratungstermin">
+        <form class="lead-form" name="beratungstermin" method="POST" action="/api/anfrage" data-form-name="landingpage" data-reveal data-lead-form>
           <p class="sr-only"><label>Dieses Feld bitte leer lassen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
           <div class="form-progress">
@@ -758,10 +778,10 @@
             <fieldset class="field-group form-step is-active" data-step>
               <legend>Wo wohnen Sie heute?</legend>
               <div class="chips">
-                <label class="chip"><input type="radio" name="wohnsitz" value="Schweiz" required><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span>Schweiz</label>
-                <label class="chip"><input type="radio" name="wohnsitz" value="Deutschland"><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span>Deutschland</label>
-                <label class="chip"><input type="radio" name="wohnsitz" value="Österreich"><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span>Österreich</label>
-                <label class="chip"><input type="radio" name="wohnsitz" value="Anderes Land"><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span>Anderes Land</label>
+                <label class="chip chip--flag"><input type="radio" name="wohnsitz" value="Schweiz" required><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span><img class="chip__flag" src="/assets/flags/ch.svg" width="20" height="20" alt="">Schweiz</label>
+                <label class="chip chip--flag"><input type="radio" name="wohnsitz" value="Deutschland"><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span><img class="chip__flag chip__flag--wide" src="/assets/flags/de.svg" width="24" height="16" alt="">Deutschland</label>
+                <label class="chip chip--flag"><input type="radio" name="wohnsitz" value="Österreich"><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span><img class="chip__flag chip__flag--wide" src="/assets/flags/at.svg" width="24" height="16" alt="">Österreich</label>
+                <label class="chip chip--flag"><input type="radio" name="wohnsitz" value="Anderes Land"><span class="chip__check"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span><img class="chip__flag" src="/assets/flags/welt.svg" width="20" height="20" alt="">Anderes Land</label>
               </div>
             </fieldset>
 
@@ -787,10 +807,16 @@
 
             <div class="form-step form-step--contact" data-step>
               <div class="contact-fields">
-                <label class="input">
-                  <span class="input__label">Vorname und Name</span>
-                  <input type="text" name="name" placeholder="z. B. Anna Muster" autocomplete="name" required>
-                </label>
+                <div class="contact-fields__pair">
+                  <label class="input">
+                    <span class="input__label">Vorname</span>
+                    <input type="text" name="vorname" placeholder="z. B. Anna" autocomplete="given-name" required>
+                  </label>
+                  <label class="input">
+                    <span class="input__label">Nachname</span>
+                    <input type="text" name="nachname" placeholder="z. B. Muster" autocomplete="family-name" required>
+                  </label>
+                </div>
                 <label class="input">
                   <span class="input__label">E-Mail</span>
                   <input type="email" name="email" placeholder="name@firma.de" autocomplete="email" required>
@@ -799,19 +825,19 @@
                   <label class="input__label" for="telefon">Telefon</label>
                   <div class="phone">
                     <select class="phone__code" name="vorwahl" aria-label="Ländervorwahl" autocomplete="tel-country-code" data-phone-code>
-                      <option value="+41">CH +41</option>
-                      <option value="+49" selected>DE +49</option>
-                      <option value="+43">AT +43</option>
-                      <option value="+423">LI +423</option>
-                      <option value="+33">FR +33</option>
-                      <option value="+39">IT +39</option>
-                      <option value="+31">NL +31</option>
-                      <option value="+32">BE +32</option>
-                      <option value="+352">LU +352</option>
-                      <option value="+44">GB +44</option>
-                      <option value="+34">ES +34</option>
-                      <option value="+48">PL +48</option>
-                      <option value="+1">US +1</option>
+                      <option value="+41">🇨🇭 +41</option>
+                      <option value="+49" selected>🇩🇪 +49</option>
+                      <option value="+43">🇦🇹 +43</option>
+                      <option value="+423">🇱🇮 +423</option>
+                      <option value="+33">🇫🇷 +33</option>
+                      <option value="+39">🇮🇹 +39</option>
+                      <option value="+31">🇳🇱 +31</option>
+                      <option value="+32">🇧🇪 +32</option>
+                      <option value="+352">🇱🇺 +352</option>
+                      <option value="+44">🇬🇧 +44</option>
+                      <option value="+34">🇪🇸 +34</option>
+                      <option value="+48">🇵🇱 +48</option>
+                      <option value="+1">🇺🇸 +1</option>
                     </select>
                     <input id="telefon" type="tel" name="telefon" inputmode="numeric" autocomplete="tel-national" pattern="[0-9 ]{5,20}" placeholder="170 1234567" required data-phone-number>
                   </div>
@@ -823,6 +849,8 @@
               <p class="lead-form__error" role="alert" hidden data-form-error>Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal.</p>
 
               <p class="lead-form__note"><span class="check-dot check-dot--sm"><img src="assets/icons/check-10-8.svg" width="10.8" height="10.8" alt=""></span>Kostenlos und unverbindlich</p>
+
+              <p class="lead-form__consent">Ihre Angaben verwenden wir nur für Ihre Anfrage. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
             </div>
           </div>
 
@@ -832,11 +860,6 @@
           </div>
         </form>
 
-        <div class="lead-form lead-form--done" role="status" hidden data-form-success tabindex="-1">
-          <span class="check-dot"><img src="assets/icons/check-14-4.svg" width="14.4" height="14.4" alt=""></span>
-          <h3>Vielen Dank für Ihre Anfrage</h3>
-          <p>Ein Gründungsexperte aus unserem Team meldet sich schnellstmöglich bei Ihnen. Der Anruf kommt von der Nummer +41&nbsp;43&nbsp;443&nbsp;55&nbsp;68.</p>
-        </div>
       </div>
     </section>
 
@@ -873,12 +896,13 @@
       <div class="site-footer__bottom">
         <p>© 2026 Reviso Treuhand AG</p>
         <p class="site-footer__legal">
-          <a href="https://reviso.tax/impressum-1">Impressum</a><span aria-hidden="true">·</span><a href="https://reviso.tax/privacy-policy-1">Datenschutz</a><span aria-hidden="true">·</span><a href="#">AGB</a>
+          <a href="/impressum">Impressum</a><span aria-hidden="true">·</span><a href="/datenschutz">Datenschutz</a><span aria-hidden="true">·</span><a href="#">AGB</a>
         </p>
       </div>
     </div>
   </footer>
 
+  <script src="js/tracking.js"></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

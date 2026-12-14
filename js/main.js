@@ -70,7 +70,7 @@
   loop.classList.add("has-clone");
 })();
 
-// Formular: ein Schritt pro Frage, Telefon nur mit Ziffern, Versand an Netlify Forms
+// Formular: ein Schritt pro Frage, Telefon nur mit Ziffern, Versand an /api/anfrage (weiter an den Zapier-Webhook)
 (function () {
   var form = document.querySelector("[data-lead-form]");
   if (!form) return;
@@ -82,7 +82,6 @@
   var next = form.querySelector("[data-form-next]");
   var code = form.querySelector("[data-phone-code]");
   var number = form.querySelector("[data-phone-number]");
-  var success = document.querySelector("[data-form-success]");
   var error = form.querySelector("[data-form-error]");
   var submit = form.querySelector('button[type="submit"]');
   var last = steps.length - 1;
@@ -200,29 +199,97 @@
 
   if (!window.fetch) return;
 
+  function value(name) {
+    var field = form.elements[name];
+    if (!field) return "";
+    if (field.length && !field.tagName) {
+      var checked = Array.prototype.filter.call(field, function (input) {
+        return input.checked;
+      })[0];
+      return checked ? checked.value : "";
+    }
+    return String(field.value || "").trim();
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     error.hidden = true;
     submit.disabled = true;
 
-    var body = new URLSearchParams(new FormData(form));
-    body.set("telefon", code.value + " " + number.value.trim().replace(/^0+/, ""));
+    var national = number.value.trim().replace(/\s+/g, " ").replace(/^0+/, "");
+    var lead = {
+      formular: form.getAttribute("data-form-name") || "landingpage",
+      wohnsitz: value("wohnsitz"),
+      lage: value("lage"),
+      zeitpunkt: value("zeitpunkt"),
+      vorname: value("vorname"),
+      nachname: value("nachname"),
+      email: value("email"),
+      vorwahl: code.value,
+      telefon_national: national,
+      telefon: code.value + " " + national,
+      "bot-field": value("bot-field"),
+      seite: {
+        url: location.href.split("#")[0],
+        pfad: location.pathname,
+        titel: document.title,
+        referrer: document.referrer || ""
+      },
+      tracking: window.ugTracking ? window.ugTracking.get() : null
+    };
 
-    fetch("/", {
+    fetch(form.getAttribute("action") || "/api/anfrage", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(lead),
     })
       .then(function (response) {
         if (!response.ok) throw new Error("Status " + response.status);
-        form.hidden = true;
-        success.hidden = false;
-        success.focus();
+
+        // Der Kalender auf /beratungstermin füllt damit Name, E-Mail und Telefon vor
+        try {
+          sessionStorage.setItem("ug_lead", JSON.stringify({
+            vorname: lead.vorname,
+            nachname: lead.nachname,
+            email: lead.email,
+            vorwahl: lead.vorwahl,
+            telefon: lead.telefon_national
+          }));
+        } catch (e) {}
+
+        location.href = "/beratungstermin";
       })
       .catch(function () {
         error.hidden = false;
         submit.disabled = false;
       });
   });
+})();
+
+// Ablauf: die Linie zwischen den Schritten füllt sich beim Scrollen
+(function () {
+  var journey = document.querySelector("[data-journey]");
+  if (!journey || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var box = journey.getBoundingClientRect();
+    var mark = window.innerHeight * 0.6;
+    var fill = Math.min(1, Math.max(0, (mark - box.top) / box.height));
+    journey.style.setProperty("--journey-fill", fill.toFixed(3));
+  }
+
+  function request() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  update();
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
 })();
