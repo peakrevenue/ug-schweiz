@@ -294,21 +294,35 @@
   window.addEventListener("resize", request);
 })();
 
-// Hero-Video: eigener Startknopf auf dem Vorschaubild, danach die normalen Bedienelemente
+// Hero-Video: läuft stumm im Loop, ein Klick startet es von vorne mit Ton und Bedienelementen.
+// Blockiert der Browser das automatische Abspielen (oder ist reduzierte Bewegung eingestellt),
+// zeigt der Knopf "Video abspielen" und startet beim Klick direkt mit Ton.
 (function () {
   var video = document.querySelector("[data-hero-video]");
-  var play = document.querySelector("[data-hero-play]");
-  if (!video || !play) return;
+  var sound = document.querySelector("[data-hero-sound]");
+  if (!video || !sound) return;
+  var label = sound.querySelector("[data-hero-sound-label]");
 
-  play.addEventListener("click", function () {
-    video.controls = true;
-    play.hidden = true;
+  function showPlayHint() {
+    label.textContent = "Video abspielen";
+    sound.classList.add("is-paused");
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    showPlayHint();
+  } else {
     var started = video.play();
-    if (started && started.catch) started.catch(function () {});
-  });
+    if (started && started.catch) started.catch(showPlayHint);
+  }
 
-  video.addEventListener("play", function () {
+  sound.addEventListener("click", function () {
+    video.muted = false;
+    video.loop = false;
+    video.currentTime = 0;
     video.controls = true;
-    play.hidden = true;
+    sound.hidden = true;
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () {});
   });
 })();
