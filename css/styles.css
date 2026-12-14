@@ -3756,3 +3756,157 @@ h1, h2, h3, .faq__q {
     transform: translateX(32px);
   }
 }
+
+/* ---------- Hero mit Video (15.12.2026) ---------- */
+
+.hero__media {
+  position: relative;
+  flex: 1 1 600px;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 28px;
+  background: var(--grey-200);
+  box-shadow: 0 30px 80px rgba(3, 13, 77, 0.14);
+  overflow: clip;
+}
+
+.hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--grey-50);
+}
+
+.hero__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero__play[hidden] {
+  display: none;
+}
+
+.hero__play-icon {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 999px;
+  background: var(--blue-600);
+  box-shadow: 0 0 0 10px rgba(2, 25, 230, 0.18), 0 16px 40px rgba(2, 25, 230, 0.35);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.hero__play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -12px 0 0 -7px;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent var(--white);
+}
+
+.hero__play:focus-visible .hero__play-icon {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__play:hover .hero__play-icon {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__media {
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: 120ms;
+  }
+}
+
+/* Handy und Tablet: nur das Logo oben, dann Headline, Subline, Video, Button */
+@media (max-width: 980px) {
+  .site-header:not(.site-header--simple) {
+    position: absolute;
+  }
+
+  .site-header:not(.site-header--simple) .site-header__bar {
+    padding: 8px 0;
+    background: transparent;
+    border-bottom: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .site-header:not(.site-header--simple) .site-header__bar > .btn {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 96px;
+  }
+
+  .hero__inner {
+    gap: 24px;
+  }
+
+  .hero__content {
+    display: contents;
+  }
+
+  .hero__content > h1 {
+    order: 1;
+  }
+
+  .hero__subline {
+    order: 2;
+  }
+
+  .hero__media {
+    order: 3;
+    flex: none;
+    width: 100%;
+    margin-top: 8px;
+    border-radius: 20px;
+  }
+
+  .hero__cta {
+    order: 4;
+    align-self: stretch;
+    margin-top: 8px;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__play-icon {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header:not(.site-header--simple) .logo {
+    width: 210px;
+    height: 33.666px;
+  }
+
+  .site-header:not(.site-header--simple) .logo__wordmark,
+  .site-header:not(.site-header--simple) .logo__descriptor {
+    display: block;
+  }
+
+  .hero {
+    padding-top: 84px;
+  }
+}

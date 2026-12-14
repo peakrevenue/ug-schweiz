@@ -293,3 +293,22 @@
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
 })();
+
+// Hero-Video: eigener Startknopf auf dem Vorschaubild, danach die normalen Bedienelemente
+(function () {
+  var video = document.querySelector("[data-hero-video]");
+  var play = document.querySelector("[data-hero-play]");
+  if (!video || !play) return;
+
+  play.addEventListener("click", function () {
+    video.controls = true;
+    play.hidden = true;
+    var started = video.play();
+    if (started && started.catch) started.catch(function () {});
+  });
+
+  video.addEventListener("play", function () {
+    video.controls = true;
+    play.hidden = true;
+  });
+})();
