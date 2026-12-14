@@ -326,3 +326,20 @@
     if (playing && playing.catch) playing.catch(function () {});
   });
 })();
+
+// Handy und Tablet: Buttons zum Beratungstermin führen auf /anfrage statt weit nach unten zum Formular
+(function () {
+  var links = document.querySelectorAll('a[href="#beratungstermin"]');
+  if (!links.length) return;
+  var mobile = window.matchMedia("(max-width: 980px)");
+
+  function update() {
+    Array.prototype.forEach.call(links, function (link) {
+      link.setAttribute("href", mobile.matches ? "/anfrage" : "#beratungstermin");
+    });
+  }
+
+  update();
+  if (mobile.addEventListener) mobile.addEventListener("change", update);
+  else if (mobile.addListener) mobile.addListener(update);
+})();

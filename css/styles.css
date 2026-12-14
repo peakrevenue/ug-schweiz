@@ -3929,3 +3929,47 @@ h1, h2, h3, .faq__q {
     padding-top: 84px;
   }
 }
+
+/* /anfrage auf Handy und Tablet: nach Überschrift und Satz gleich das Formular, die Liste danach */
+@media (max-width: 980px) {
+  .cta--page {
+    min-height: 0;
+    padding-top: 112px;
+  }
+
+  .cta--page .split--cta {
+    gap: 20px;
+  }
+
+  .cta--page .cta__content {
+    display: contents;
+  }
+
+  .cta--page .cta__content > .eyebrow {
+    order: 1;
+  }
+
+  .cta--page .cta__content > h2 {
+    order: 2;
+  }
+
+  .cta--page .cta__content > .body-lg {
+    order: 3;
+  }
+
+  .cta--page .lead-form {
+    order: 4;
+    margin-top: 8px;
+  }
+
+  .cta--page .cta__box {
+    order: 5;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cta--page {
+    padding-top: 96px;
+  }
+}
